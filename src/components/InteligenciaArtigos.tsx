@@ -21,8 +21,8 @@ export function InteligenciaArtigos({ articles }: InteligenciaArtigosProps) {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef);
 
-  const { viewportRef, trackRef, prev, next, canPrev, canNext } =
-    useDragSlider<HTMLUListElement>();
+  const { viewportRef, trackRef, prev, next, canPrev, canNext, loopActive } =
+    useDragSlider<HTMLUListElement>({ loop: true, itemCount: articles.length });
 
   return (
     <section
@@ -77,16 +77,30 @@ export function InteligenciaArtigos({ articles }: InteligenciaArtigosProps) {
               key={article.id}
               data-reveal
               data-reveal-delay={Math.min(index, 3) * 0.1}
-              className="w-[clamp(17rem,25.26vw,30.3rem)] shrink-0"
+              className={cardClass}
             >
               <ArticleCard article={article} />
             </li>
           ))}
+          {loopActive &&
+            articles.map((article) => (
+              <li
+                key={`${article.id}-clone`}
+                data-loop-clone=""
+                aria-hidden="true"
+                inert
+                className={cardClass}
+              >
+                <ArticleCard article={article} />
+              </li>
+            ))}
         </ul>
       </div>
     </section>
   );
 }
+
+const cardClass = "w-[clamp(17rem,25.26vw,30.3rem)] shrink-0";
 
 function ArticleCard({ article }: { article: Article }) {
   return (

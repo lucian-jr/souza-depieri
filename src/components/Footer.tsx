@@ -34,20 +34,22 @@ export function Footer() {
 
       <div className="mt-[clamp(2.5rem,3.3vw,4rem)] flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-[clamp(0.9375rem,0.95vw,1.125rem)]">
         <p>© 2026 Souza Depieri Advogados. Todos os direitos reservados.</p>
-        <ul className="flex gap-[clamp(1.5rem,2.6vw,3.1rem)]">
-          {socialLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors duration-300 hover:text-primary-dark"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {socialLinks.length > 0 && (
+          <ul className="flex gap-[clamp(1.5rem,2.6vw,3.1rem)]">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-300 hover:text-primary-dark"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </footer>
   );

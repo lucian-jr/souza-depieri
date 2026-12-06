@@ -68,7 +68,7 @@ export function InteligenciaDecisoria() {
               <Lines
                 lineClassName="lg:block"
                 lines={[
-                  "Empresas não enfrentam questão jurídicas de forma",
+                  "Empresas não enfrentam questões jurídicas de forma",
                   "isolada. Direito, estratégia, governança, tecnologia,",
                   "reputação, regulação e relações institucionais",
                   "frequentemente fazem parte de um mesmo sistema.",
@@ -107,16 +107,16 @@ export function InteligenciaDecisoria() {
 
         <div
           data-reveal
-          className="mx-auto mt-[clamp(1.75rem,4.8vw,5.75rem)] flex w-full max-w-[847px] flex-col items-center gap-6 border border-[#c1c1c0] px-6 py-8 text-center md:flex-row md:gap-0 md:p-0 md:text-left"
+          className="mx-auto mt-[clamp(2.75rem,6.2vw,7.5rem)] flex w-full max-w-[847px] flex-col items-center gap-7 border border-[#c1c1c0] px-6 py-10 text-center md:flex-row md:gap-0 md:p-0 md:text-left"
         >
-          <p className="text-[clamp(1.0625rem,1.2vw,1.4375rem)] leading-[1.35] font-bold uppercase md:w-[34.8%] md:text-center">
+          <p className="text-[clamp(1.35rem,1.65vw,1.9rem)] leading-[1.12] font-bold uppercase md:w-[34.8%] md:px-6 md:py-[clamp(1.75rem,2.4vw,2.9rem)] md:text-center">
             <Lines lines={["Inteligência", "Decisória"]} lineClassName="block" />
           </p>
           <span
             aria-hidden="true"
-            className="hidden h-[clamp(3rem,4.2vw,5.1rem)] w-0.5 bg-white md:block"
+            className="hidden h-[clamp(3.5rem,5.2vw,6.5rem)] w-0.5 shrink-0 self-center bg-white md:block"
           />
-          <p className="text-[clamp(1rem,1.15vw,1.375rem)] leading-[1.25] md:flex-1 md:px-[clamp(1.5rem,2.4vw,2.9rem)] md:py-[clamp(1.5rem,1.93vw,2.3rem)]">
+          <p className="text-balance text-[clamp(1.2rem,1.5vw,1.75rem)] leading-[1.25] font-bold md:flex-1 md:px-[clamp(1.5rem,2.5vw,2.75rem)] md:py-[clamp(1.75rem,2.4vw,2.9rem)]">
             <Lines
               lineClassName="lg:block"
               lines={[

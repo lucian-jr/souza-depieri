@@ -47,13 +47,23 @@ export type TrajectoryIconName =
   | "science"
   | "innovation";
 
+/** A labelled group inside a Trajetória panel (e.g. "Projetos"). */
+export interface TrajectoryGroup {
+  label: string;
+  items: string[];
+}
+
 /** An accordion row in the "Trajetória" section. */
 export interface TrajectoryItem {
   id: string;
   title: string;
   icon: TrajectoryIconName;
-  /** Expandable lines. Rows without details render as static (non-expandable) rows. */
+  /** Lead sentence, set heavier than the lists below it. */
+  highlight?: string;
+  /** Ungrouped bullet lines. Rows with no copy render as static rows. */
   details?: string[];
+  /** Labelled groups rendered after `details`, with the label emphasized. */
+  groups?: TrajectoryGroup[];
 }
 
 /** A simple labelled link (navigation, social, CTA). */

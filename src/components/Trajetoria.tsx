@@ -17,6 +17,12 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ctaLinks } from "@/lib/data/site";
 import type { TrajectoryIconName, TrajectoryItem } from "@/lib/types";
 
+function hasPanel(item: TrajectoryItem) {
+  return Boolean(
+    item.highlight || item.details?.length || item.groups?.some((group) => group.items.length),
+  );
+}
+
 const icons: Record<TrajectoryIconName, LucideIcon> = {
   graduation: GraduationCap,
   advocacy: ChartNoAxesColumn,
@@ -186,22 +192,37 @@ export function Trajetoria({ items }: TrajetoriaProps) {
   );
 }
 
-/** Accordion list. Rows with `details` expand on click; the first row starts open. */
+/** Accordion list. One panel open at a time; the first row with copy starts open. */
 function TrajectoryAccordion({ items }: { items: TrajectoryItem[] }) {
-  const [openId, setOpenId] = useState<string | null>(
-    items.find((item) => item.details?.length)?.id ?? null,
-  );
+  const [openId, setOpenId] = useState<string | null>(items.find(hasPanel)?.id ?? null);
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const expandableIndexes = items.flatMap((item, index) => (hasPanel(item) ? [index] : []));
+
+  const moveFocus = (fromIndex: number, key: string) => {
+    const position = expandableIndexes.indexOf(fromIndex);
+    if (position === -1) return;
+    const last = expandableIndexes.length - 1;
+    const nextPosition =
+      key === "ArrowDown" ? (position + 1) % expandableIndexes.length
+      : key === "ArrowUp" ? (position - 1 + expandableIndexes.length) % expandableIndexes.length
+      : key === "Home" ? 0
+      : last;
+    const nextIndex = expandableIndexes[nextPosition];
+    setOpenId(items[nextIndex].id);
+    buttonRefs.current[nextIndex]?.focus({ preventScroll: true });
+  };
 
   return (
     <ul
       data-reveal
       className="mt-[clamp(1.75rem,3.1vw,3.7rem)] flex max-w-[800px] flex-col gap-[clamp(0.4rem,0.52vw,0.625rem)] text-text-dark"
     >
-      {items.map((item) => {
+      {items.map((item, index) => {
         const Icon = icons[item.icon];
-        const expandable = Boolean(item.details?.length);
+        const expandable = hasPanel(item);
         const isOpen = openId === item.id;
         const panelId = `trajectory-panel-${item.id}`;
+        const triggerId = `trajectory-trigger-${item.id}`;
 
         const header = (
           <>
@@ -223,10 +244,19 @@ function TrajectoryAccordion({ items }: { items: TrajectoryItem[] }) {
           <li key={item.id} className="bg-white">
             {expandable ? (
               <button
+                ref={(node) => {
+                  buttonRefs.current[index] = node;
+                }}
+                id={triggerId}
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
+                onKeyDown={(event) => {
+                  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+                  event.preventDefault();
+                  moveFocus(index, event.key);
+                }}
                 className={`${headerClass} cursor-pointer transition-colors duration-300 hover:bg-[#d9dbd4]`}
               >
                 {header}
@@ -239,22 +269,62 @@ function TrajectoryAccordion({ items }: { items: TrajectoryItem[] }) {
               <div
                 id={panelId}
                 role="region"
+                aria-labelledby={triggerId}
+                aria-hidden={!isOpen}
+                inert={!isOpen}
                 className={`grid transition-[grid-template-rows] duration-500 ease-out ${
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
               >
-                <div className="overflow-hidden">
-                  <ul className="pt-[clamp(0.6rem,0.7vw,0.85rem)] pr-6 pb-[clamp(1rem,1.5vw,1.8rem)] pl-[clamp(3.5rem,5.7vw,6.9rem)] text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.32]">
-                    {item.details?.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
+                <div className="min-h-0 overflow-hidden">
+                  <TrajectoryPanel item={item} />
                 </div>
               </div>
             )}
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+function TrajectoryPanel({ item }: { item: TrajectoryItem }) {
+  const hasLead = Boolean(item.highlight || item.details?.length);
+
+  return (
+    <div className="pt-[clamp(1rem,1.3vw,1.55rem)] pr-[clamp(1.25rem,2vw,2.4rem)] pb-[clamp(1.15rem,1.7vw,2rem)] pl-[clamp(3.25rem,5.7vw,6.9rem)]">
+      {item.highlight ? (
+        <p className="max-w-[38em] text-[clamp(1.02rem,1.15vw,1.375rem)] leading-[1.35] font-bold">
+          {item.highlight}
+        </p>
+      ) : null}
+
+      {item.details?.length ? (
+        <BulletList items={item.details} className={item.highlight ? "mt-[0.95em]" : ""} />
+      ) : null}
+
+      {item.groups?.map((group) => (
+        <div key={group.label} className={hasLead ? "mt-[1.2em]" : ""}>
+          <p className="text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.3] font-bold">
+            {group.label}
+          </p>
+          <BulletList items={group.items} className="mt-[0.55em]" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BulletList({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul
+      className={`list-disc space-y-[0.45em] pl-[1.2em] text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.38] marker:text-current ${className}`}
+    >
+      {items.map((line) => (
+        <li key={line} className="pl-[0.2em]">
+          {line}
+        </li>
+      ))}
     </ul>
   );
 }

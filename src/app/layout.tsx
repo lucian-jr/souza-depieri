@@ -27,7 +27,7 @@ const gotham = localFont({
 export const metadata: Metadata = {
   title: "Souza Depieri Advogados | Advocacia para decisões de alta complexidade",
   description:
-    "A Souza Depieri Advogados atua na construção de soluções jurídicas para empresas e organizações que precisam tomar decisões em ambientes complexos, integrando profundidade técnica, visão estratégica e compreensão do negócio.",
+    "O Souza Depieri Advogados atua na construção de soluções jurídicas para empresas e organizações que precisam tomar decisões em ambientes complexos, integrando profundidade técnica, visão estratégica e compreensão do negócio.",
   openGraph: {
     title: "Souza Depieri Advogados",
     description: "Advocacia para decisões de alta complexidade.",

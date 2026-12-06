@@ -39,7 +39,7 @@ export function Hero() {
               lineClassName="lg:block"
               lines={[
                 <>
-                  A <strong className="font-medium">Souza Depieri Advogados</strong> atua na
+                  O <strong className="font-medium">Souza Depieri Advogados</strong> atua na
                   construção de soluções
                 </>,
                 "jurídicas para empresas e organizações que precisam tomar",

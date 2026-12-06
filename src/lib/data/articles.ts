@@ -21,6 +21,13 @@ import { mockArticles } from "@/lib/data/mockArticles";
  * }
  * ```
  */
+
+/**
+ * How many publications the Home slider features.
+ * `getArticles` still returns the full list for the Inteligência page and the API.
+ */
+export const HOME_FEATURED_ARTICLE_COUNT = 6;
+
 export async function getArticles(): Promise<Article[]> {
   return [...mockArticles].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),

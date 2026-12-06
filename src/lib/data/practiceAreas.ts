@@ -35,7 +35,7 @@ export const practiceAreas: PracticeArea[] = [
     id: "governanca-compliance",
     title: "Governança e Compliance",
     description:
-      "Governança corporativa, articulação institucional, gestão de stakeholders, análises de conformidade regulatória, due dilligence.",
+      "Governança corporativa, articulação institucional, gestão de stakeholders, análises de conformidade regulatória, due diligence.",
     thumbnail: {
       src: `${IMG}/2---ATUACAO---Thumb3.png`,
       width: 333,

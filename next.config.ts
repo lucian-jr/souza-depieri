@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { allowIndexing } from "./src/lib/indexing";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     // 85 is used by the Trajetória portrait; 75 is the Next.js default.
     qualities: [75, 85],

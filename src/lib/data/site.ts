@@ -24,8 +24,10 @@ export const ctaLinks = {
   contato: "#contato",
 } as const;
 
-/** TODO: replace with the firm's real social profile URLs. */
-export const socialLinks: NavLink[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Instagram", href: "https://www.instagram.com/" },
-];
+/**
+ * Footer profiles: "LinkedIn Fundador" and "LinkedIn Escritório".
+ * Instagram was removed. Real profile URLs have not been provided — the old
+ * linkedin.com / instagram.com homepages are not those profiles, so nothing
+ * is rendered until the addresses arrive.
+ */
+export const socialLinks: NavLink[] = [];

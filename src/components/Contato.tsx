@@ -45,7 +45,7 @@ export function Contato() {
         <p data-reveal data-reveal-delay="0.1" className="type-lead mt-[1.3em]">
           <Lines
             lines={[
-              "Converse com a Souza Depieri Advogados",
+              "Converse com o Souza Depieri Advogados",
               "sobre os desafios da sua organização.",
             ]}
           />

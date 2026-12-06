@@ -22,8 +22,8 @@ export function Atuacao({ areas }: AtuacaoProps) {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef);
 
-  const { viewportRef, trackRef, prev, next, canPrev, canNext } =
-    useDragSlider<HTMLUListElement>();
+  const { viewportRef, trackRef, prev, next, canPrev, canNext, loopActive } =
+    useDragSlider<HTMLUListElement>({ loop: true, itemCount: areas.length });
 
   return (
     <section
@@ -82,16 +82,30 @@ export function Atuacao({ areas }: AtuacaoProps) {
               key={area.id}
               data-reveal
               data-reveal-delay={Math.min(index, 3) * 0.1}
-              className="w-[clamp(15rem,17.4vw,20.9rem)] shrink-0"
+              className={cardClass}
             >
               <PracticeCard area={area} />
             </li>
           ))}
+          {loopActive &&
+            areas.map((area) => (
+              <li
+                key={`${area.id}-clone`}
+                data-loop-clone=""
+                aria-hidden="true"
+                inert
+                className={cardClass}
+              >
+                <PracticeCard area={area} />
+              </li>
+            ))}
         </ul>
       </div>
     </section>
   );
 }
+
+const cardClass = "w-[clamp(15rem,17.4vw,20.9rem)] shrink-0";
 
 function PracticeCard({ area }: { area: PracticeArea }) {
   return (
