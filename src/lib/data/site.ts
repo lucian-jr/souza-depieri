@@ -25,9 +25,8 @@ export const ctaLinks = {
 } as const;
 
 /**
- * Footer profiles: "LinkedIn Fundador" and "LinkedIn Escritório".
- * Instagram was removed. Real profile URLs have not been provided — the old
- * linkedin.com / instagram.com homepages are not those profiles, so nothing
- * is rendered until the addresses arrive.
+ * Footer profiles. Instagram stays out. The office LinkedIn is still pending a real URL.
  */
-export const socialLinks: NavLink[] = [];
+export const socialLinks: NavLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/matheus-depieri/" },
+];

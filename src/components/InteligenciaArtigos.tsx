@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Lines } from "@/components/ui/Lines";
@@ -8,7 +8,6 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SliderArrows } from "@/components/ui/SliderArrows";
 import { useDragSlider } from "@/hooks/useDragSlider";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { HOME_PUBLICATION_FALLBACK } from "@/lib/data/homePublications";
 import { ctaLinks } from "@/lib/data/site";
 import type { HomePublication } from "@/lib/types";
 
@@ -105,8 +104,16 @@ const cardClass = "w-[clamp(17rem,25.26vw,30.3rem)] shrink-0";
 function ArticleCard({ publication }: { publication: HomePublication }) {
   return (
     <article className="group relative h-full select-none bg-gray transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_24px_40px_-24px_rgba(36,34,35,0.45)]">
-      <div className="relative aspect-[485/274] overflow-hidden">
-        <PublicationImage publication={publication} />
+      <div className="relative overflow-hidden">
+        <Image
+          src={publication.image}
+          alt=""
+          width={485}
+          height={274}
+          draggable={false}
+          sizes="(min-width: 1920px) 485px, 25.3vw"
+          className="pointer-events-none h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+        />
         <span className="type-btn absolute top-0 left-0 flex h-[clamp(2.75rem,3.55vw,4.25rem)] w-max max-w-full items-center bg-text-dark px-[clamp(1.1rem,1.56vw,1.875rem)] font-bold whitespace-nowrap text-white">
           {publication.category}
         </span>
@@ -125,9 +132,6 @@ function ArticleCard({ publication }: { publication: HomePublication }) {
           {publication.language}
         </p>
         {publication.note ? <p className="type-card-body mt-1">{publication.note}</p> : null}
-        {publication.imageCredit ? (
-          <p className="type-card-body mt-1">Crédito: {publication.imageCredit}</p>
-        ) : null}
         <a
           href={publication.url}
           target="_blank"
@@ -144,24 +148,5 @@ function ArticleCard({ publication }: { publication: HomePublication }) {
         </a>
       </div>
     </article>
-  );
-}
-
-function PublicationImage({ publication }: { publication: HomePublication }) {
-  const [src, setSrc] = useState(publication.image);
-  const usingFallback = src !== publication.image;
-
-  return (
-    <Image
-      src={src}
-      alt={usingFallback || src.startsWith("/") ? "" : `Capa: ${publication.title}`}
-      fill
-      draggable={false}
-      sizes="(min-width: 1920px) 485px, 25.3vw"
-      className="pointer-events-none object-contain transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-      onError={() => {
-        setSrc((current) => (current === HOME_PUBLICATION_FALLBACK ? current : HOME_PUBLICATION_FALLBACK));
-      }}
-    />
   );
 }

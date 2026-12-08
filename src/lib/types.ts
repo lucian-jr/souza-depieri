@@ -30,9 +30,8 @@ export interface HomePublication {
   publisher: string;
   language: "PT" | "EN";
   url: string;
-  /** Authorized image URL, or a local standard artwork path. */
+  /** Illustrative artwork from the section, served from `public/`. */
   image: string;
-  imageCredit?: string;
   /** Extra line from the spreadsheet, such as a co-author credit. */
   note?: string;
 }

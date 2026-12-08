@@ -4,12 +4,18 @@ import type { HomePublication } from "@/lib/types";
  * The six Home features from "MD - Site Blog - LInks Autoridade v5.xlsx"
  * (column "Destaque Home", 1º to 6º), in that order.
  *
- * Posts without an authorized image use the site's existing artwork.
+ * Each illustrative photo belongs to a publication type:
+ * the pen is for studies, the binders are for books and scientific articles,
+ * and the tablet is for podcasts.
  * This list is temporary: a publication manager replaces it in a later stage.
  */
 const ART = "/refs/images";
 
-export const HOME_PUBLICATION_FALLBACK = `${ART}/5---INTELIGENCIA---Thumb1.png`;
+const images = {
+  estudo: `${ART}/5---INTELIGENCIA---Thumb1.png`,
+  livro: `${ART}/5---INTELIGENCIA---Thumb2.png`,
+  podcast: `${ART}/5---INTELIGENCIA---Thumb3.png`,
+} as const;
 
 export const homePublications: HomePublication[] = [
   {
@@ -21,8 +27,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora Thoth",
     language: "PT",
     url: "https://editorathoth.com.br/produto/handbook-da-transicao-energetica-no-setor-aquaviario/2048",
-    image:
-      "https://editorathoth.com.br/custom/img/produtos/2765-Matheus-Depieri-COLETIVO---frente_6aa9a894805fe7_64146902.jpg",
+    image: images.livro,
   },
   {
     id: "pub-002",
@@ -33,7 +38,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Portulans Institute",
     language: "EN",
     url: "https://portulansinstitute.org/wp-content/uploads/2025/11/Final-ARTIFICIAL-INTELLIGENCE-IN-BRAZILIAN-COURTS-171125-1.pdf",
-    image: `${ART}/5---INTELIGENCIA---Thumb2.png`,
+    image: images.estudo,
   },
   {
     id: "pub-003",
@@ -44,7 +49,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora Fórum",
     language: "EN",
     url: "https://digital.editoraforum.com.br/livro/direitos-e-democracia-5638/1",
-    image: `${ART}/5---INTELIGENCIA---Thumb3.png`,
+    image: images.livro,
     note: "Coautoria com Richard Albert.",
   },
   {
@@ -57,7 +62,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora D'Plácido",
     language: "PT",
     url: "https://editoradplacido.com.br/as-politicas-publicas-no-direito-constitucional-fraterno-estudos-em-homenagem-a-ministra-laurita-vaz",
-    image: `${ART}/5---INTELIGENCIA---Thumb1.png`,
+    image: images.livro,
   },
   {
     id: "pub-005",
@@ -69,9 +74,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Boletim Científico da ESMPU",
     language: "PT",
     url: "https://escola.mpu.mp.br/publicacoescientificas/index.php/boletim/pt_BR/article/view/842",
-    image:
-      "https://escola.mpu.mp.br/publicacoescientificas/public/journals/1/cover_issue_78_pt_BR.jpg",
-    imageCredit: "Boletim Científico da ESMPU",
+    image: images.livro,
   },
   {
     id: "pub-006",
@@ -82,7 +85,6 @@ export const homePublications: HomePublication[] = [
     publisher: "Lumen Juris",
     language: "PT",
     url: "https://lumenjuris.com.br/direito-administrativo/regulacao-e-concorrencia-no-setor-portuario-2025-4605/p",
-    image:
-      "https://lumenjuris.com.br/DynamicItems/Catalog/ef2765e7-921f-4e06-8703-253661257d939788551933862_W.jpg",
+    image: images.livro,
   },
 ];
