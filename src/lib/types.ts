@@ -15,6 +15,28 @@ export interface ImageAsset {
 /** Content formats available in the "Inteligência" section. */
 export type ArticleKind = "Artigo" | "Vídeo" | "Livro";
 
+/**
+ * One of the six publications featured on the Home "Inteligência" slider.
+ * Temporary shape until the publication manager exists.
+ */
+export interface HomePublication {
+  id: string;
+  title: string;
+  /** Classificação, shown in the card badge. */
+  category: string;
+  /** Tema, shown above the title. */
+  theme: string;
+  date: string;
+  publisher: string;
+  language: "PT" | "EN";
+  url: string;
+  /** Authorized image URL, or a local standard artwork path. */
+  image: string;
+  imageCredit?: string;
+  /** Extra line from the spreadsheet, such as a co-author credit. */
+  note?: string;
+}
+
 /** Row shape for the future `articles` table. */
 export interface Article {
   id: string;

@@ -1,45 +1,118 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Lines } from "@/components/ui/Lines";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ctaLinks } from "@/lib/data/site";
+import styles from "./inteligencia-decisoria.module.css";
+
+/** Positions measured on the approved 2000×405 diagram. */
+const CANVAS = { width: 2000, height: 405 };
+
+function place(box: readonly [number, number, number, number]): CSSProperties {
+  const [x, y, width, height] = box;
+  return {
+    left: `${(x / CANVAS.width) * 100}%`,
+    top: `${(y / CANVAS.height) * 100}%`,
+    width: `${(width / CANVAS.width) * 100}%`,
+    height: `${(height / CANVAS.height) * 100}%`,
+  };
+}
+
+/** 2× artwork scaled to the approved diagram. Labels stay right-aligned. */
+const DIMENSIONS = [
+  {
+    id: "direito",
+    label: "/diagram/labels/direito.png",
+    labelBox: [264.6, 9, 107.4, 19.5],
+    icon: "/diagram/icons/direito.png",
+    iconBox: [417.2, 0, 36.6, 36.6],
+  },
+  {
+    id: "estrategia",
+    label: "/diagram/labels/estrategia.png",
+    labelBox: [205.5, 65, 166.5, 24.9],
+    icon: "/diagram/icons/estrategia.png",
+    iconBox: [417.2, 61.2, 36.6, 36.6],
+  },
+  {
+    id: "governanca",
+    label: "/diagram/labels/governanca.png",
+    labelBox: [178.3, 131, 193.7, 22.6],
+    icon: "/diagram/icons/governanca.png",
+    iconBox: [418.1, 123.9, 35.8, 34.2],
+  },
+  {
+    id: "tecnologia",
+    label: "/diagram/labels/tecnologia.png",
+    labelBox: [193.1, 193, 178.9, 19.5],
+    icon: "/diagram/icons/tecnologia.png",
+    iconBox: [418, 185.5, 35, 35],
+  },
+  {
+    id: "reputacao",
+    label: "/diagram/labels/reputacao.png",
+    labelBox: [207.8, 249, 164.2, 28.8],
+    icon: "/diagram/icons/reputacao.png",
+    iconBox: [414.9, 244.3, 41.2, 40.5],
+  },
+  {
+    id: "regulacao",
+    label: "/diagram/labels/regulacao.png",
+    labelBox: [203.2, 311, 168.8, 28],
+    icon: "/diagram/icons/regulacao.png",
+    iconBox: [421.4, 307.9, 27.2, 38.1],
+  },
+  {
+    id: "relacoes",
+    label: "/diagram/labels/relacoes.png",
+    labelBox: [1.7, 372, 370.3, 28.8],
+    icon: "/diagram/icons/relacoes.png",
+    iconBox: [418.8, 372.2, 33.5, 32.7],
+  },
+] as const;
+
+const RAYS = [
+  "/diagram/rays/ray-01.png",
+  "/diagram/rays/ray-02.png",
+  "/diagram/rays/ray-03.png",
+  "/diagram/rays/ray-04.png",
+  "/diagram/rays/ray-05.png",
+  "/diagram/rays/ray-06.png",
+  "/diagram/rays/ray-07.png",
+];
 
 /**
  * "Inteligência Decisória": intro copy, the converging-lines infographic and the
- * closing statement box. The infographic is revealed left → right as it enters the viewport.
+ * closing statement box. The infographic plays once when it enters the viewport:
+ * the background fades in, then each ray expands from the vanishing point.
  */
 export function InteligenciaDecisoria() {
   const sectionRef = useRef<HTMLElement>(null);
   const graphRef = useRef<HTMLDivElement>(null);
+  const [diagramState, setDiagramState] = useState<"idle" | "play">("idle");
   useScrollReveal(sectionRef);
 
-  useGSAP(
-    () => {
-      const graph = graphRef.current;
-      if (!graph) return;
+  useEffect(() => {
+    const graph = graphRef.current;
+    if (!graph) return;
 
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          graph,
-          { clipPath: "inset(0 100% 0 0)" },
-          {
-            clipPath: "inset(0 0% 0 0)",
-            duration: 1.8,
-            ease: "power2.inOut",
-            scrollTrigger: { trigger: graph, start: "top 80%", once: true },
-          },
-        );
-      });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      return () => mm.revert();
-    },
-    { scope: sectionRef },
-  );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setDiagramState("play");
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(graph);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -90,19 +163,70 @@ export function InteligenciaDecisoria() {
           </div>
         </div>
 
-        {/* Infographic: seven dimensions converging into "Inteligência Decisória". */}
         <div
           ref={graphRef}
-          className="mx-auto mt-[clamp(2.5rem,6.8vw,8.2rem)] w-full max-w-[1302px]"
+          data-state={diagramState}
+          role="img"
+          aria-label="Infográfico: Direito, Estratégia, Governança, Tecnologia, Reputação, Regulação e Relações Institucionais convergem em Inteligência Decisória"
+          className={`${styles.stage} mx-auto mt-[clamp(2.5rem,6.8vw,8.2rem)] w-full max-w-[1302px]`}
         >
-          <Image
-            src="/refs/images/3---INTELIGENCIA---Grafico.png"
-            alt="Infográfico: Direito, Estratégia, Governança, Tecnologia, Reputação, Regulação e Relações Institucionais convergem em Inteligência Decisória"
-            width={2000}
-            height={405}
-            sizes="(min-width: 1920px) 1302px, 68vw"
-            className="h-auto w-full"
-          />
+          <div className={styles.background} style={place([540, 2, 1458, 402])}>
+            <Image
+              src="/diagram/background.png"
+              alt=""
+              fill
+              sizes="(min-width: 1920px) 950px, 70vw"
+              className="object-fill"
+            />
+          </div>
+
+          <div className={styles.rays} style={place([430, 0, 889, 405])}>
+            {RAYS.map((src, index) => (
+              <div
+                key={src}
+                className={styles.ray}
+                style={{ animationDelay: `${0.55 + index * 0.085}s` }}
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1920px) 580px, 45vw"
+                  className="object-fill"
+                />
+              </div>
+            ))}
+          </div>
+
+          {DIMENSIONS.map((dimension, index) => {
+            const delay = `${0.72 + index * 0.085}s`;
+            return (
+              <div key={dimension.id}>
+                <div
+                  className={styles.piece}
+                  style={{ ...place(dimension.labelBox), animationDelay: delay }}
+                >
+                  <Image src={dimension.label} alt="" fill sizes="240px" className="object-contain" />
+                </div>
+                <div
+                  className={styles.piece}
+                  style={{ ...place(dimension.iconBox), animationDelay: delay }}
+                >
+                  <Image src={dimension.icon} alt="" fill sizes="48px" className="object-contain" />
+                </div>
+              </div>
+            );
+          })}
+
+          <div className={styles.piece} style={{ ...place([1471.5, 162.3, 322, 93.4]), animationDelay: "1s" }}>
+            <Image
+              src="/diagram/title.png"
+              alt=""
+              fill
+              sizes="220px"
+              className="object-contain"
+            />
+          </div>
         </div>
 
         <div
