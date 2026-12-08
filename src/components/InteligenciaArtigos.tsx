@@ -108,8 +108,8 @@ function ArticleCard({ publication }: { publication: HomePublication }) {
         <Image
           src={publication.image}
           alt=""
-          width={485}
-          height={274}
+          width={1672}
+          height={941}
           draggable={false}
           sizes="(min-width: 1920px) 485px, 25.3vw"
           className="pointer-events-none h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]"

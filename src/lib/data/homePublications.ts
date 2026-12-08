@@ -4,18 +4,39 @@ import type { HomePublication } from "@/lib/types";
  * The six Home features from "MD - Site Blog - LInks Autoridade v5.xlsx"
  * (column "Destaque Home", 1º to 6º), in that order.
  *
- * Each illustrative photo belongs to a publication type:
- * the pen is for studies, the binders are for books and scientific articles,
- * and the tablet is for podcasts.
+ * Illustrations come from SOUZA-DEPIERI---THUMBS-BLOG. Each folder holds
+ * three crops. These six use the folder of their Tema and rotate
+ * full → claro-lateral → escuro-lateral whenever that tema repeats.
+ * Podcast and Livros e revistas stay in `imageSets` for those classifications.
  * This list is temporary: a publication manager replaces it in a later stage.
  */
-const ART = "/refs/images";
+const BLOG = "/refs/images/blog";
 
-const images = {
-  estudo: `${ART}/5---INTELIGENCIA---Thumb1.png`,
-  livro: `${ART}/5---INTELIGENCIA---Thumb2.png`,
-  podcast: `${ART}/5---INTELIGENCIA---Thumb3.png`,
+function crops(folder: string, stem: string) {
+  return (["full", "claro-lateral", "escuro-lateral"] as const).map(
+    (variant) => `${BLOG}/${folder}/${stem}_${variant}.png`,
+  );
+}
+
+const imageSets = {
+  "Direito e Negócios": crops("direito-e-negocios", "blog-fundo_direito-e-negocios"),
+  "Estratégia e Decisão": crops("estrategia-e-decisao", "blog-fundo_estrategia-e-decisao"),
+  "Perspectivas Globais": crops("perspectivas-globais", "blog-fundo_perspectivas-globais"),
+  Podcast: crops("podcast", "blog-fundo_podcast"),
+  "Livros e revistas": crops("livros-e-revistas", "blog-fundo_livros-revistas"),
 } as const;
+
+type ImageSet = keyof typeof imageSets;
+
+/** Next crop for a classification, advancing each time that set is used. */
+function take(set: ImageSet, cursor: Partial<Record<ImageSet, number>>) {
+  const index = cursor[set] ?? 0;
+  cursor[set] = index + 1;
+  const files = imageSets[set];
+  return files[index % files.length];
+}
+
+const cursor: Partial<Record<ImageSet, number>> = {};
 
 export const homePublications: HomePublication[] = [
   {
@@ -27,7 +48,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora Thoth",
     language: "PT",
     url: "https://editorathoth.com.br/produto/handbook-da-transicao-energetica-no-setor-aquaviario/2048",
-    image: images.livro,
+    image: take("Direito e Negócios", cursor),
   },
   {
     id: "pub-002",
@@ -38,7 +59,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Portulans Institute",
     language: "EN",
     url: "https://portulansinstitute.org/wp-content/uploads/2025/11/Final-ARTIFICIAL-INTELLIGENCE-IN-BRAZILIAN-COURTS-171125-1.pdf",
-    image: images.estudo,
+    image: take("Estratégia e Decisão", cursor),
   },
   {
     id: "pub-003",
@@ -49,7 +70,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora Fórum",
     language: "EN",
     url: "https://digital.editoraforum.com.br/livro/direitos-e-democracia-5638/1",
-    image: images.livro,
+    image: take("Perspectivas Globais", cursor),
     note: "Coautoria com Richard Albert.",
   },
   {
@@ -62,7 +83,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Editora D'Plácido",
     language: "PT",
     url: "https://editoradplacido.com.br/as-politicas-publicas-no-direito-constitucional-fraterno-estudos-em-homenagem-a-ministra-laurita-vaz",
-    image: images.livro,
+    image: take("Estratégia e Decisão", cursor),
   },
   {
     id: "pub-005",
@@ -74,7 +95,7 @@ export const homePublications: HomePublication[] = [
     publisher: "Boletim Científico da ESMPU",
     language: "PT",
     url: "https://escola.mpu.mp.br/publicacoescientificas/index.php/boletim/pt_BR/article/view/842",
-    image: images.livro,
+    image: take("Direito e Negócios", cursor),
   },
   {
     id: "pub-006",
@@ -85,6 +106,6 @@ export const homePublications: HomePublication[] = [
     publisher: "Lumen Juris",
     language: "PT",
     url: "https://lumenjuris.com.br/direito-administrativo/regulacao-e-concorrencia-no-setor-portuario-2025-4605/p",
-    image: images.livro,
+    image: take("Direito e Negócios", cursor),
   },
 ];
