@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
-    // 85 is used by the Trajetória portrait; 75 is the Next.js default.
-    qualities: [75, 85],
+    // 85 is the Trajetória portrait. 90 keeps the full-bleed founder photo sharp.
+    qualities: [75, 85, 90],
     remotePatterns: [
       { protocol: "https", hostname: "editorathoth.com.br" },
       { protocol: "https", hostname: "escola.mpu.mp.br" },

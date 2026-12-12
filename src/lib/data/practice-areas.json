@@ -1,0 +1,67 @@
+[
+  {
+    "id": "advocacia-empresarial",
+    "number": "01",
+    "title": "Advocacia Empresarial",
+    "titleLines": ["Advocacia", "Empresarial"],
+    "topics": [
+      "Direito Societário",
+      "Contratos Complexos",
+      "Estruturação Societária",
+      "Negociações Empresariais",
+      "Contencioso Estratégico",
+      "Consultoria Preventiva",
+      "Gestão de Riscos"
+    ]
+  },
+  {
+    "id": "contencioso-estrategico",
+    "number": "02",
+    "title": "Contencioso Estratégico",
+    "titleLines": ["Contencioso", "Estratégico"],
+    "topics": [
+      "Litígios Complexos",
+      "Negociação Estratégica",
+      "Mitigação de Riscos"
+    ]
+  },
+  {
+    "id": "governanca-compliance",
+    "number": "03",
+    "title": "Governança e Compliance",
+    "titleLines": ["Governança", "e Compliance"],
+    "topics": [
+      "Governança Corporativa",
+      "Articulação Institucional",
+      "Gestão de Stakeholders",
+      "Análise de Conformidade Regulatória",
+      "Due Diligence"
+    ]
+  },
+  {
+    "id": "regulacao-direito-publico",
+    "number": "04",
+    "title": "Regulação e Direito Público",
+    "titleLines": ["Regulação", "e Direito Público"],
+    "topics": [
+      "Relação Empresa e Estado",
+      "Órgãos da administração pública",
+      "Agências Reguladoras (setor aquaviário)",
+      "Contratos Públicos"
+    ]
+  },
+  {
+    "id": "inovacao-tecnologia",
+    "number": "05",
+    "title": "Inovação, Tecnologia e Futuro dos Negócios",
+    "titleLines": ["Inovação, Tecnologia", "e Futuro dos Negócios"],
+    "topics": [
+      "Inteligência Artificial",
+      "Transformação Digital",
+      "Legal Tech",
+      "Novas Tecnologias",
+      "Inovação Regulatória",
+      "Avaliação de Impactos Tecnológicos"
+    ]
+  }
+]

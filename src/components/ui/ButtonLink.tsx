@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type ButtonVariant = "light" | "dark";
+type ButtonVariant = "light" | "dark" | "white";
 
 interface ButtonLinkProps {
   href: string;
@@ -14,6 +14,8 @@ const variants: Record<ButtonVariant, string> = {
   light: "bg-primary-light text-text-dark hover:bg-white",
   // Dark purple with white text — used on light backgrounds and photos.
   dark: "bg-primary-dark text-white hover:bg-text-dark",
+  // White with dark text — used on the purple "Soluções" band.
+  white: "bg-white text-text-dark hover:bg-primary-light",
 };
 
 /** Rectangular call-to-action button used in the section headers and the hero. */

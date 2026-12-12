@@ -7,8 +7,15 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ctaLinks } from "@/lib/data/site";
 
+interface ContatoProps {
+  /** Background artwork. Defaults to the homepage crystal bars. */
+  imageSrc?: string;
+}
+
 /** "Contato": closing call-to-action over the crystal-bars background. */
-export function Contato() {
+export function Contato({
+  imageSrc = "/refs/images/6---CONTATO---Background.png",
+}: ContatoProps) {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef);
 
@@ -20,7 +27,7 @@ export function Contato() {
       className="relative isolate overflow-hidden bg-text-dark px-gutter pt-[clamp(4rem,8.75vw,10.5rem)] pb-[clamp(4rem,6.8vw,8.1rem)] text-white"
     >
       <Image
-        src="/refs/images/6---CONTATO---Background.png"
+        src={imageSrc}
         alt=""
         fill
         sizes="100vw"

@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/data/site";
+import { isCurrentPage } from "@/lib/nav";
 
 /**
  * Fixed top bar. Transparent over the hero, turns into a compact, blurred dark bar after
@@ -14,6 +16,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lenis = useLenis();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -44,7 +47,7 @@ export function Header() {
       }`}
     >
       <div className="px-gutter flex items-start justify-between">
-        <a href="#top" aria-label="Souza Depieri Advogados — início" className="shrink-0">
+        <a href="/" aria-label="Souza Depieri Advogados — início" className="shrink-0">
           <Image
             src="/refs/images/white-logo.png"
             alt="Souza Depieri Advogados"
@@ -64,16 +67,22 @@ export function Header() {
               solid ? "mt-3" : "mt-[1.1vw]"
             }`}
           >
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="type-btn relative font-medium after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary-light after:transition-transform after:duration-300 hover:after:scale-x-100"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrentPage(pathname, link.href);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`type-btn relative font-medium after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-primary-light after:transition-transform after:duration-300 hover:after:scale-x-100 ${
+                      current ? "after:scale-x-100" : "after:scale-x-0"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -99,17 +108,21 @@ export function Header() {
         }`}
       >
         <ul className="flex flex-col gap-8 pt-12">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-3xl font-light"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const current = isCurrentPage(pathname, link.href);
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`text-3xl font-light ${current ? "text-primary-light" : ""}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

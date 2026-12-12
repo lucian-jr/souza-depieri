@@ -3,9 +3,9 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 interface SectionHeaderProps {
   /** Eyebrow label, e.g. "Atuação". Rendered in caps. */
   label: string;
-  ctaLabel: string;
-  ctaHref: string;
-  ctaVariant: "light" | "dark";
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaVariant?: "light" | "dark" | "white";
 }
 
 /**
@@ -25,9 +25,11 @@ export function SectionHeader({ label, ctaLabel, ctaHref, ctaVariant }: SectionH
           className="block h-px w-[clamp(2.5rem,16.46vw,19.75rem)] bg-current"
         />
       </div>
-      <ButtonLink href={ctaHref} variant={ctaVariant}>
-        {ctaLabel}
-      </ButtonLink>
+      {ctaLabel && ctaHref && ctaVariant ? (
+        <ButtonLink href={ctaHref} variant={ctaVariant}>
+          {ctaLabel}
+        </ButtonLink>
+      ) : null}
     </div>
   );
 }

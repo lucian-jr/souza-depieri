@@ -60,6 +60,18 @@ export interface PracticeArea {
   thumbnail: ImageAsset;
 }
 
+/**
+ * One practice area on the internal Atuação page.
+ * `titleLines` are the line breaks of the 1920px layout.
+ */
+export interface PracticeDiscipline {
+  id: string;
+  number: string;
+  title: string;
+  titleLines: string[];
+  topics: string[];
+}
+
 /** Names of the icons available for the Trajetória accordion. */
 export type TrajectoryIconName =
   | "graduation"
