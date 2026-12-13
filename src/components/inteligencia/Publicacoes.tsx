@@ -137,10 +137,10 @@ function PublicationCard({ post }: { post: InteligenciaPost }) {
             href={post.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Ler artigo “${post.title}” (abre em uma nova aba)`}
+            aria-label={`Acessar “${post.title}” (abre em uma nova aba)`}
             className="type-btn mt-[clamp(0.9rem,1.35vw,1.65rem)] inline-flex items-center gap-1.5 font-bold text-primary-dark after:absolute after:inset-0 after:content-['']"
           >
-            Ler artigo
+            Acessar
             <ArrowRight
               className="size-[1em] transition-transform duration-300 group-hover:translate-x-1"
               strokeWidth={2.2}
@@ -149,7 +149,7 @@ function PublicationCard({ post }: { post: InteligenciaPost }) {
           </a>
         ) : (
           <p className="type-btn mt-[clamp(0.9rem,1.35vw,1.65rem)] inline-flex items-center gap-1.5 font-bold text-primary-dark">
-            Ler artigo
+            Acessar
             <ArrowRight className="size-[1em]" strokeWidth={2.2} aria-hidden="true" />
           </p>
         )}

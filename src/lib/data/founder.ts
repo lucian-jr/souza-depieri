@@ -23,10 +23,10 @@ export interface FounderFront {
 export const founderFronts: FounderFront[] = [
   {
     id: "formacao",
-    period: "2016–Atual",
+    period: "2016–hoje",
     title: "Formação jurídica internacional e multidisciplinar",
     summary:
-      "Formação jurídica internacional e multidisciplinar em Direito Empresarial, Direito Constitucional, Inteligência Artificial, Regulação e ESG.",
+      "Formação em Direito Empresarial, Direito Constitucional, Inteligência Artificial, Regulação e ESG, construída entre Brasil, Reino Unido e Estados Unidos.",
     credentials:
       "Cambridge, LL.M. First Class · George Washington University, Visiting Scholar · Universidade de Brasília",
     details: [
@@ -40,7 +40,7 @@ export const founderFronts: FounderFront[] = [
       },
       {
         lead: "Universidade de Brasília",
-        text: "Bacharelado em Direito. Co-diretor do Centro de Estudos Constitucionais Comparados, onde lidera o INCO-LATAM.",
+        text: "Bacharelado em Direito. Codiretor do Centro de Estudos Constitucionais Comparados, onde lidera o INCO-LATAM.",
       },
     ],
     complement: {
@@ -67,7 +67,7 @@ export const founderFronts: FounderFront[] = [
       "Pinheiro Neto, contencioso · PNUD, dados públicos · OMI, regulação marítima · CasaInfra, infraestrutura",
     details: [
       {
-        text: "Interlocução com agências reguladoras, administração pública e tribunais superiores.",
+        text: "Atuação em interlocução com agências reguladoras, administração pública e tribunais superiores, com projetos em instituições nacionais e internacionais:",
       },
       {
         lead: "PNUD",
@@ -101,11 +101,11 @@ export const founderFronts: FounderFront[] = [
     details: [
       {
         lead: "JX Inteligência Regulatória",
-        text: "Sócio-fundador e Chief Legal Officer. É a primeira plataforma de IA regulatória do Brasil voltada para o setor de infraestrutura, que reúne normas, decisões e atos das agências reguladoras e localiza precedentes com um modelo de linguagem treinado no domínio regulatório.",
+        text: "Sócio-fundador e Chief Legal Officer da primeira plataforma de IA regulatória do Brasil voltada ao setor de infraestrutura, que reúne normas, decisões e atos das agências reguladoras e localiza precedentes com um modelo de linguagem treinado no domínio regulatório.",
       },
       {
         lead: "Aquanta",
-        text: "Sócio-fundador e CEO. Startup de Regenerative Finance pioneira na tokenização de créditos hídricos, com metodologia nacional própria, verificação independente em campo e registro em blockchain.",
+        text: "Sócio-fundador e CEO. Startup de finanças regenerativas pioneira na tokenização de créditos hídricos, com metodologia nacional própria, verificação independente em campo e registro em blockchain.",
       },
     ],
   },

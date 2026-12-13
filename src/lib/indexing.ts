@@ -1,7 +1,7 @@
 /**
- * Search engines stay blocked until the production domain is ready.
- * Set ALLOW_INDEXING=true at build time to allow indexing.
+ * The production site is indexable.
+ * Set ALLOW_INDEXING=false on a preview deploy to keep it out of search results.
  */
 export function allowIndexing(): boolean {
-  return process.env.ALLOW_INDEXING === "true";
+  return process.env.ALLOW_INDEXING !== "false";
 }

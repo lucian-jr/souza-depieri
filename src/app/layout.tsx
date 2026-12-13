@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { siteUrl } from "@/lib/data/site";
 import { allowIndexing } from "@/lib/indexing";
+import { homeDescription, homeTitle, organizationJsonLd, siteName } from "@/lib/seo";
 import "./globals.css";
 
 /**
@@ -25,14 +27,24 @@ const gotham = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Souza Depieri Advogados | Advocacia para decisões de alta complexidade",
-  description:
-    "O Souza Depieri Advogados atua na construção de soluções jurídicas para empresas e organizações que precisam tomar decisões em ambientes complexos, integrando profundidade técnica, visão estratégica e compreensão do negócio.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: homeTitle,
+    template: `%s | ${siteName}`,
+  },
+  description: homeDescription,
+  applicationName: siteName,
   openGraph: {
-    title: "Souza Depieri Advogados",
-    description: "Advocacia para decisões de alta complexidade.",
+    title: homeTitle,
+    description: homeDescription,
+    siteName,
     locale: "pt_BR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
   },
   robots: allowIndexing()
     ? { index: true, follow: true }
@@ -52,6 +64,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={gotham.variable} suppressHydrationWarning>
       <body className="min-h-screen" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c"),
+          }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

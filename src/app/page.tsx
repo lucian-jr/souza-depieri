@@ -9,6 +9,9 @@ import { Trajetoria } from "@/components/Trajetoria";
 import { homePublications } from "@/lib/data/homePublications";
 import { practiceAreas } from "@/lib/data/practiceAreas";
 import { trajectoryItems } from "@/lib/data/trajectory";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/");
 
 export default function Home() {
   return (

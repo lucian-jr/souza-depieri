@@ -81,7 +81,7 @@ export function Fundador() {
         </div>
       </div>
 
-      <div className="relative z-10 grid gap-x-[clamp(2rem,4vw,5rem)] gap-y-10 lg:grid-cols-2">
+      <div className="relative z-10 grid gap-x-[clamp(2rem,4vw,5rem)] gap-y-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
         <div className="self-start lg:col-start-1 lg:row-start-1">
           <SectionHeader label="Fundador" />
         </div>
@@ -94,7 +94,7 @@ export function Fundador() {
           Matheus de Souza Depieri
         </h2>
 
-        <ol ref={listRef} className="self-start lg:col-start-2 lg:row-start-2">
+        <ol ref={listRef} className="min-w-0 self-start lg:col-start-2 lg:row-start-2">
           {founderFronts.map((front) => {
             const isOpen = Boolean(open[front.id]);
             const panelId = `fundador-panel-${front.id}`;
@@ -109,7 +109,7 @@ export function Fundador() {
                   <p className="pt-1 text-[0.95rem] leading-none text-primary-light">
                     {front.period}
                   </p>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-[clamp(0.95rem,1.05vw,1.2rem)] leading-[1.25] font-medium tracking-[0.08em] text-primary-light uppercase">
                       {front.title}
                     </h3>

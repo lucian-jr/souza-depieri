@@ -167,20 +167,15 @@ export function Trajetoria({ items }: TrajetoriaProps) {
                       A atuação de{" "}
                       <strong className="font-bold">Matheus de Souza Depieri</strong> combina
                     </>,
-                    "formação acadêmica, experiência em advocacia",
-                    "empresarial, ambientes regulatórios, produção científica,",
-                    "inovação e construção de conhecimento.",
+                    "formação jurídica internacional, experiência em advocacia",
+                    "empresarial, ambientes regulatórios, produção científica",
+                    "e inovação.",
                   ]}
                 />
               </p>
               <p data-reveal>
-                <Lines
-                  lineClassName="lg:block"
-                  lines={[
-                    "Uma trajetória que desenvolveu a capacidade de conectar",
-                    "disciplinas que tradicionalmente são analisadas de forma isolada.",
-                  ]}
-                />
+                Uma trajetória que desenvolveu a capacidade de conectar disciplinas que
+                tradicionalmente são analisadas de forma isolada.
               </p>
             </div>
 

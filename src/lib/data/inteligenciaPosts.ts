@@ -7,7 +7,7 @@ import { takeBlogImage, type BlogImageSet } from "@/lib/data/blogImages";
  * A Neon table replaces this list later; the page only needs this shape.
  */
 export const publicationFilters = [
-  { id: "todos", label: "Todos" },
+  { id: "todos", label: "Todas" },
   { id: "artigo", label: "Artigos" },
   { id: "livro", label: "Livros" },
   { id: "video", label: "Vídeos" },
@@ -70,7 +70,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
     theme: "Estratégia e Decisão",
     title: "Artificial Intelligence in Brazilian Courts: A Case Study",
     publisher: "Portulans Institute",
-    date: "nov/2025",
+    date: "2025",
     url: "https://portulansinstitute.org/wp-content/uploads/2025/11/Final-ARTIFICIAL-INTELLIGENCE-IN-BRAZILIAN-COURTS-171125-1.pdf",
   }),
   post({
@@ -105,7 +105,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
   post({
     id: "intel-006",
     kind: "livro",
-    badge: "Livro",
+    badge: "Livro (organização)",
     theme: "Direito e Negócios",
     title: "Handbook da transição energética no setor aquaviário",
     publisher: "Editora Thoth",
@@ -126,7 +126,8 @@ export const inteligenciaPosts: InteligenciaPost[] = [
     kind: "artigo",
     badge: "Artigo",
     theme: "Direito e Negócios",
-    title: "Setor portuário e movimentação de contêineres: cobrança do SSE (parte 2)",
+    title:
+      "O setor portuário e a movimentação de contêineres: as cíclicas discussões sobre a cobrança do SSE (parte 2)",
     publisher: "Consultor Jurídico",
     date: "set/2024",
     url: "https://conjur.com.br/2024-set-02/o-setor-portuario-e-a-movimentacao-de-conteineres-as-ciclicas-discussoes-sobre-a-cobranca-do-sse-parte-2/",
@@ -144,7 +145,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
   post({
     id: "intel-010",
     kind: "livro",
-    badge: "Livro",
+    badge: "Capítulo de livro",
     theme: "Perspectivas Globais",
     title: "Constitutional unamendability in Brazil and the world",
     publisher: "Editora Fórum",
@@ -154,7 +155,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
   post({
     id: "intel-011",
     kind: "livro",
-    badge: "Livro",
+    badge: "Capítulo de livro",
     theme: "Estratégia e Decisão",
     title:
       "Sanções para o descumprimento das metas educacionais: reflexões sobre compliance e responsabilidade dos gestores",
@@ -165,7 +166,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
   post({
     id: "intel-012",
     kind: "artigo",
-    badge: "Artigo",
+    badge: "Artigo científico",
     theme: "Direito e Negócios",
     title:
       "A penhora sobre percentual de faturamento de empresa: limites para a concretização equilibrada da tutela executiva",
@@ -176,7 +177,7 @@ export const inteligenciaPosts: InteligenciaPost[] = [
   post({
     id: "intel-013",
     kind: "livro",
-    badge: "Livro",
+    badge: "Capítulo de livro",
     theme: "Direito e Negócios",
     title: "Os desafios climáticos e o setor aquaviário: medidas rumo à descarbonização setorial",
     publisher: "Lumen Juris",

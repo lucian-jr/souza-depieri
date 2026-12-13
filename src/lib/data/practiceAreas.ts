@@ -58,11 +58,8 @@ export const practiceAreas: PracticeArea[] = [
   {
     id: "inovacao-tecnologia",
     title: "Inovação, Tecnologia e Futuro dos Negócios",
-    // TODO: confirm copy. The prototype crops this card at the viewport edge, so only the
-    // first words of each line are legible ("Inteligênci…", "transforma…", "Legal Tech…",
-    // "regulatória…", "nova tecno…", "empresas e…"). The sentence below reconstructs it.
     description:
-      "Inteligência artificial, transformação digital, Legal Tech, inovação regulatória e o impacto das novas tecnologias nas empresas e nos mercados.",
+      "Inteligência artificial, transformação digital, Legal Tech, inovação regulatória e impacto das novas tecnologias sobre empresas e mercados.",
     thumbnail: {
       src: `${IMG}/2---ATUACAO---Thumb5.png`,
       width: 333,
@@ -71,12 +68,10 @@ export const practiceAreas: PracticeArea[] = [
     },
   },
   {
-    id: "conselhos-alta-gestao",
-    // TODO: confirm copy. The 6th card is completely outside the prototype's visible area
-    // (only its image, `Thumb6`, was supplied), so title and description are placeholders.
-    title: "Conselhos e Alta Gestão",
+    id: "solucoes-estrategicas",
+    title: "Soluções Estratégicas",
     description:
-      "Assessoria estratégica a conselhos, diretorias e lideranças em decisões de alta complexidade.",
+      "Integração entre Direito, estratégia, governança, risco e negócio para desafios que não podem ser compreendidos a partir de uma única disciplina.",
     thumbnail: {
       src: `${IMG}/2---ATUACAO---Thumb6.png`,
       width: 333,

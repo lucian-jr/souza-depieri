@@ -50,15 +50,10 @@ export function EscritorioHero() {
           />
         </h1>
         <p data-reveal data-reveal-delay="0.16" className="type-lead mt-[1.35em] max-w-[42rem]">
-          <Lines
-            lines={[
-              "O Souza Depieri Advogados nasce da compreensão de que os",
-              "desafios contemporâneos das organizações raramente pertencem",
-              "a uma única disciplina. Nossa atuação combina excelência jurídica,",
-              "pensamento sistêmico e visão estratégica para apoiar empresas",
-              "diante de decisões de alta complexidade.",
-            ]}
-          />
+          O Souza Depieri Advogados parte de uma constatação: os desafios contemporâneos das
+          organizações raramente cabem em uma só área do conhecimento. Nossa atuação combina
+          excelência jurídica, pensamento sistêmico e visão estratégica para apoiar empresas
+          diante de decisões de alta complexidade.
         </p>
       </div>
     </section>

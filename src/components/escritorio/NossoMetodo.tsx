@@ -69,6 +69,7 @@ export function NossoMetodo() {
 
   return (
     <section
+      id="nosso-metodo"
       ref={sectionRef}
       aria-labelledby="metodo-title"
       className="bg-charcoal px-gutter py-[clamp(4.5rem,7.5vw,8.5rem)] text-white"

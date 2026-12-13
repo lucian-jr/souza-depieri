@@ -49,20 +49,11 @@ export function AtuacaoHero() {
             ]}
           />
         </h1>
-        <p
-          data-reveal
-          data-reveal-delay="0.16"
-          className="type-lead mt-[1.35em] max-w-[42rem]"
-        >
-          <Lines
-            lines={[
-              "Cada desafio empresarial possui dimensões jurídicas",
-              "próprias, mas suas consequências raramente terminam no",
-              "Direito. Por isso, nossa atuação combina profundidade",
-              "técnica e visão estratégica para construir soluções alinhadas",
-              "à realidade, aos riscos e aos objetivos de cada organização.",
-            ]}
-          />
+        <p data-reveal data-reveal-delay="0.16" className="type-lead mt-[1.35em] max-w-[40rem]">
+          Cada desafio empresarial possui dimensões jurídicas próprias, mas suas consequências
+          raramente terminam no Direito. Por isso, nossa atuação combina profundidade técnica e
+          visão estratégica para construir soluções alinhadas à realidade, aos riscos e aos
+          objetivos de cada organização.
         </p>
       </div>
     </section>

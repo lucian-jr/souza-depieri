@@ -34,16 +34,10 @@ export function VisaoAbordagem() {
             />
           </p>
           <p data-reveal data-reveal-delay="0.16" className="type-lead mt-[1.4em] max-w-[36rem]">
-            <Lines
-              lines={[
-                "Questões jurídicas, regulatórias, econômicas,",
-                "institucionais, reputacionais e tecnológicas são",
-                "partes de um mesmo sistema. Quando analisadas",
-                "isoladamente, produzem respostas incompletas.",
-                "E quando conectadas, ampliam a capacidade de",
-                "decisão e desenvolvimento das organizações.",
-              ]}
-            />
+            Questões jurídicas, regulatórias, econômicas, institucionais, reputacionais e
+            tecnológicas são partes de um mesmo sistema. Quando analisadas isoladamente, produzem
+            respostas incompletas, e quando conectadas, ampliam a capacidade de decisão e de
+            desenvolvimento das organizações.
           </p>
         </article>
 
@@ -60,16 +54,10 @@ export function VisaoAbordagem() {
             <Lines lines={["Entre a complexidade", "e a decisão."]} />
           </p>
           <p data-reveal data-reveal-delay="0.16" className="type-lead mt-[1.4em] max-w-[36rem]">
-            <Lines
-              lines={[
-                "Além de identificar riscos ou interpretar normas,",
-                "buscamos compreender como cada questão jurídica",
-                "se relaciona com o negócio, a governança,",
-                "a inovação, a reputação e os objetivos de longo",
-                "prazo da organização. É dessa integração que",
-                "nasce nossa forma de atuar.",
-              ]}
-            />
+            Além de identificar riscos ou interpretar normas, buscamos compreender como cada
+            questão jurídica se relaciona com o negócio, a governança, a inovação, a reputação e
+            os objetivos de longo prazo da organização. É dessa integração que nasce nossa forma
+            de atuar.
           </p>
         </article>
       </div>

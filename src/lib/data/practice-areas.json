@@ -9,7 +9,6 @@
       "Contratos Complexos",
       "Estruturação Societária",
       "Negociações Empresariais",
-      "Contencioso Estratégico",
       "Consultoria Preventiva",
       "Gestão de Riscos"
     ]
@@ -20,9 +19,10 @@
     "title": "Contencioso Estratégico",
     "titleLines": ["Contencioso", "Estratégico"],
     "topics": [
-      "Litígios Complexos",
-      "Negociação Estratégica",
-      "Mitigação de Riscos"
+      "Litígios Comerciais",
+      "Processos Judiciais e Administrativos Complexos",
+      "Direito Administrativo",
+      "Contratos Públicos"
     ]
   },
   {
@@ -44,9 +44,10 @@
     "title": "Regulação e Direito Público",
     "titleLines": ["Regulação", "e Direito Público"],
     "topics": [
-      "Relação Empresa e Estado",
-      "Órgãos da administração pública",
-      "Agências Reguladoras (setor aquaviário)",
+      "Relação entre Empresas e Estado",
+      "Órgãos da Administração Pública",
+      "Agências Reguladoras",
+      "Regulação do Setor Aquaviário",
       "Contratos Públicos"
     ]
   },
@@ -59,9 +60,8 @@
       "Inteligência Artificial",
       "Transformação Digital",
       "Legal Tech",
-      "Novas Tecnologias",
       "Inovação Regulatória",
-      "Avaliação de Impactos Tecnológicos"
+      "Impacto das Novas Tecnologias sobre Empresas e Mercados"
     ]
   }
 ]

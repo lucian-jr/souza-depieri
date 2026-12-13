@@ -59,16 +59,9 @@ export function SolucoesEstrategicas() {
             />
           </p>
           <p data-reveal data-reveal-delay="0.18" className="mt-[1.35em]">
-            <Lines
-              lines={[
-                "Nem sempre a melhor resposta será um processo judicial",
-                "pois ela pode estar em uma negociação, uma",
-                "reorganização societária, uma mudança de",
-                "governança, uma articulação institucional, uma",
-                "adequação operacional ou na combinação entre",
-                "diferentes caminhos. O terceiro caminho.",
-              ]}
-            />
+            Nem sempre a melhor resposta será um processo judicial. Ela pode estar em uma
+            negociação, uma reorganização societária, uma mudança de governança, uma articulação
+            institucional, uma adequação operacional ou na combinação entre diferentes caminhos.
           </p>
         </div>
       </div>

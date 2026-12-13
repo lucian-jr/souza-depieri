@@ -30,7 +30,7 @@ export const homePublications: HomePublication[] = [
     title: "Artificial Intelligence in Brazilian Courts: A Case Study",
     category: "Estudo",
     theme: "Estratégia e Decisão",
-    date: "nov/2025",
+    date: "2025",
     publisher: "Portulans Institute",
     language: "EN",
     url: "https://portulansinstitute.org/wp-content/uploads/2025/11/Final-ARTIFICIAL-INTELLIGENCE-IN-BRAZILIAN-COURTS-171125-1.pdf",
@@ -46,7 +46,6 @@ export const homePublications: HomePublication[] = [
     language: "EN",
     url: "https://digital.editoraforum.com.br/livro/direitos-e-democracia-5638/1",
     image: take("Perspectivas Globais"),
-    note: "Coautoria com Richard Albert.",
   },
   {
     id: "pub-004",

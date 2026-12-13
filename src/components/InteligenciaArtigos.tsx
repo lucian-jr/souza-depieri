@@ -128,10 +128,7 @@ function ArticleCard({ publication }: { publication: HomePublication }) {
           {publication.publisher}
           <span aria-hidden="true"> · </span>
           {publication.date}
-          <span aria-hidden="true"> · </span>
-          {publication.language}
         </p>
-        {publication.note ? <p className="type-card-body mt-1">{publication.note}</p> : null}
         <a
           href={publication.url}
           target="_blank"

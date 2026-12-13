@@ -41,7 +41,7 @@ export const trajectoryItems: TrajectoryItem[] = [
     details: ["Infraestrutura", "Relação entre Estado e Empresas"],
     groups: [
       {
-        label: "Projetos",
+        label: "Projetos:",
         items: ["CasaInfra", "PNUD", "Organização Marítima Internacional"],
       },
     ],
@@ -51,10 +51,10 @@ export const trajectoryItems: TrajectoryItem[] = [
     title: "Produção Científica\ne Pensamento Internacional",
     icon: "science",
     highlight:
-      "Co-diretor do Centro de Estudos Constitucionais Comparados da UnB e pesquisador sobre IA no Judiciário.",
+      "Codiretor do Centro de Estudos Constitucionais Comparados da UnB e pesquisador sobre IA no Judiciário.",
     groups: [
       {
-        label: "Participação editorial",
+        label: "Participação editorial:",
         items: [
           "International Review of Constitutional Reform",
           "Portulans Institute",
@@ -72,7 +72,7 @@ export const trajectoryItems: TrajectoryItem[] = [
       "Fundador da JX, plataforma de IA regulatória para infraestrutura, e da Aquanta, pioneira na tokenização de créditos hídricos.",
     groups: [
       {
-        label: "Áreas de atuação",
+        label: "Áreas de atuação:",
         items: [
           "Inteligência Artificial",
           "Legal Tech",
