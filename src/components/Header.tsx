@@ -40,10 +40,14 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-white transition-[background-color,padding,backdrop-filter] duration-500 ${
-        solid
-          ? "bg-text-dark/90 py-4 backdrop-blur-md"
-          : "bg-transparent py-6 md:pt-[clamp(1.5rem,3.6vw,4.3rem)]"
+      className={`fixed z-50 text-white ${
+        menuOpen
+          ? "inset-0 overflow-y-auto bg-text-dark py-4 md:inset-x-0 md:bottom-auto md:overflow-visible md:bg-text-dark/90 md:backdrop-blur-md"
+          : `inset-x-0 top-0 transition-[background-color,padding,backdrop-filter] duration-500 ${
+              solid
+                ? "bg-text-dark/90 py-4 backdrop-blur-md"
+                : "bg-transparent py-6 md:pt-[clamp(1.5rem,3.6vw,4.3rem)]"
+            }`
       }`}
     >
       <div className="px-gutter flex items-start justify-between">
@@ -99,13 +103,11 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile menu panel */}
+      {/* Mobile menu panel. In flow inside the full-screen header so the page cannot show through. */}
       <nav
         id="mobile-menu"
         aria-label="Principal (mobile)"
-        className={`fixed inset-x-0 top-[calc(var(--header-h)-0.75rem)] bottom-0 bg-text-dark px-gutter transition-all duration-500 md:hidden ${
-          menuOpen ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        className={`px-gutter md:hidden ${menuOpen ? "block" : "hidden"}`}
       >
         <ul className="flex flex-col gap-8 pt-12">
           {navLinks.map((link) => {

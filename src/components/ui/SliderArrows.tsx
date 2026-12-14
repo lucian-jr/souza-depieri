@@ -13,7 +13,7 @@ interface SliderArrowsProps {
 }
 
 const buttonClass =
-  "grid size-[clamp(3rem,4.06vw,4.875rem)] place-items-center rounded-full border-[1.5px] border-current transition-all duration-300 enabled:hover:bg-text-dark enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-30";
+  "grid size-[clamp(3rem,4.06vw,4.875rem)] cursor-pointer place-items-center rounded-full border-[1.5px] border-current transition-all duration-300 enabled:hover:bg-text-dark enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-30";
 
 /** Previous / next circular buttons that drive a `useDragSlider` slider. */
 export function SliderArrows({

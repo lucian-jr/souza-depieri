@@ -10,9 +10,9 @@ import { founderFronts, type FounderNote } from "@/lib/data/founder";
 /**
  * Founder profile.
  *
- * The photograph is the original, fade included. On large screens it stays
- * framed at the full viewport height and sticks while the list scrolls,
- * releasing when it reaches the bottom of the section.
+ * The photograph is part of the section, not a layer that scrolls away
+ * before the copy. On a phone it leads the section. On large screens it
+ * fills the background behind the reading column.
  */
 export function Fundador() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -66,35 +66,38 @@ export function Fundador() {
       id="fundador"
       ref={sectionRef}
       aria-labelledby="fundador-title"
-      className="relative bg-[#140e16] px-gutter py-[clamp(4.5rem,7.5vw,8.5rem)] text-white"
+      className="relative bg-[#140e16] text-white"
     >
-      <div className="relative -mx-[max(var(--gutter),calc((100vw-1620px)/2))] h-dvh w-screen lg:pointer-events-none lg:absolute lg:inset-0 lg:mx-0 lg:h-auto lg:w-auto">
-        <div className="relative h-dvh lg:sticky lg:top-0 lg:h-dvh">
+      <div className="relative h-[24rem] overflow-hidden lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto lg:overflow-visible">
+        <div className="relative h-full lg:sticky lg:top-0 lg:h-dvh">
           <Image
             src="/refs/images/escritorio/fundador.jpg"
             alt="Matheus de Souza Depieri sentado em um sofá"
-              fill
-              quality={90}
-              sizes="100vw"
-              className="object-cover object-[left_62%]"
+            fill
+            quality={90}
+            sizes="140vw"
+            className="!inset-auto !top-0 !left-0 !h-auto !w-[140%] !max-w-none -translate-y-[33%] lg:!inset-0 lg:!h-full lg:!w-full lg:translate-y-0 lg:object-cover lg:object-[2%_62%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(20,14,22,0.18)_0%,rgba(20,14,22,0.18)_62%,#140e16_100%)] lg:bg-[linear-gradient(to_right,rgba(20,14,22,0.2)_0%,rgba(20,14,22,0.32)_30%,rgba(20,14,22,0.84)_54%,rgba(20,14,22,0.92)_100%)]"
           />
         </div>
       </div>
 
-      <div className="relative z-10 grid gap-x-[clamp(2rem,4vw,5rem)] gap-y-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-        <div className="self-start lg:col-start-1 lg:row-start-1">
-          <SectionHeader label="Fundador" />
-        </div>
+      <div className="relative z-10 -mt-16 px-gutter pb-[clamp(4.5rem,7.5vw,8.5rem)] lg:mt-0 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-[clamp(2rem,4vw,5rem)] lg:py-[clamp(4.5rem,7.5vw,8.5rem)]">
+        <div className="min-w-0 lg:col-start-2">
+        <SectionHeader label="Fundador" />
 
         <h2
           id="fundador-title"
           data-reveal
-          className="type-h2 self-start lg:col-start-2 lg:row-start-1"
+          className="type-h2 mt-[clamp(1.75rem,3vw,2.75rem)]"
         >
           Matheus de Souza Depieri
         </h2>
 
-        <ol ref={listRef} className="min-w-0 self-start lg:col-start-2 lg:row-start-2">
+        <ol ref={listRef} className="mt-[clamp(2.25rem,4vw,3.5rem)] min-w-0">
           {founderFronts.map((front) => {
             const isOpen = Boolean(open[front.id]);
             const panelId = `fundador-panel-${front.id}`;
@@ -154,6 +157,7 @@ export function Fundador() {
             );
           })}
         </ol>
+        </div>
       </div>
     </section>
   );

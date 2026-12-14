@@ -40,9 +40,9 @@ interface TrajetoriaProps {
  *
  * Depth is created with two layers moved by a scrubbed ScrollTrigger:
  *  - background (concrete wall) drifts slowly → `yPercent: -6 → 6`
- *  - foreground (the founder, transparent PNG) moves faster, in the opposite sense
- *    → `yPercent: 14 → -14`
- * At the mid-point of the scroll both layers sit exactly where the prototype places them.
+ *  - foreground (the founder, transparent PNG) moves faster, in the opposite sense.
+ *    Desktop travels `yPercent: 14 → -14`. On a phone it rises into the section
+ *    floor (`12 → 2`) so the sofa stays seated while it still drifts.
  */
 export function Trajetoria({ items }: TrajetoriaProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -58,25 +58,31 @@ export function Trajetoria({ items }: TrajetoriaProps) {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const scrollTrigger = () => ({
-          trigger: section,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        });
+      const scrollTrigger = () => ({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      });
 
-        gsap.fromTo(
-          backgroundRef.current,
-          { yPercent: -6 },
-          { yPercent: 6, ease: "none", scrollTrigger: scrollTrigger() },
-        );
+      const drift = (
+        target: HTMLDivElement | null,
+        from: number,
+        to: number,
+      ) => {
+        gsap.fromTo(target, { yPercent: from }, { yPercent: to, ease: "none", scrollTrigger: scrollTrigger() });
+      };
 
-        gsap.fromTo(
-          foregroundRef.current,
-          { yPercent: 14 },
-          { yPercent: -14, ease: "none", scrollTrigger: scrollTrigger() },
-        );
+      // On a phone the figure is tall, so the desktop travel lifts the sofa off the
+      // section floor. Mobile rises into the bottom edge and stays seated there.
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        drift(backgroundRef.current, -6, 6);
+        drift(foregroundRef.current, 12, 2);
+      });
+
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        drift(backgroundRef.current, -6, 6);
+        drift(foregroundRef.current, 14, -14);
       });
 
       return () => mm.revert();
@@ -110,7 +116,7 @@ export function Trajetoria({ items }: TrajetoriaProps) {
       <div
         ref={foregroundRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-6vw] left-[8vw] -z-10 w-[140vw] will-change-transform lg:bottom-[-16.1vw] lg:left-[-5.5vw] lg:w-[106.7vw]"
+        className="pointer-events-none absolute bottom-0 left-[8vw] -z-10 w-[140vw] will-change-transform lg:bottom-[-16.1vw] lg:left-[-5.5vw] lg:w-[106.7vw]"
       >
         <Image
           src="/refs/images/4---TRAJETORIA---Background-men-parallax.png"
