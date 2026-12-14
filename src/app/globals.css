@@ -6,8 +6,8 @@
 :root {
   /* Horizontal page gutter: 150px at the 1920px prototype width, fluid below it. */
   --gutter: clamp(1.5rem, 7.8125vw, 150px);
-  /* Height of the fixed header, used for anchor offsets. */
-  --header-h: 5.5rem;
+  /* Height of the fixed header, used for anchor offsets. Includes the status-bar inset on notched phones. */
+  --header-h: calc(5.5rem + env(safe-area-inset-top, 0px));
 }
 
 /* Content column: 1620px wide, centred, with the fluid gutter on small screens. */
@@ -81,6 +81,8 @@
 
 @layer base {
   html {
+    /* The canvas behind the status bar and Dynamic Island. The body keeps the page color. */
+    background-color: #242223;
     /* Lenis owns the smoothing. Native smooth scroll fights its interpolation. */
     scroll-behavior: auto;
     /* Keep anchored sections clear of the fixed header. Lenis reads this offset. */

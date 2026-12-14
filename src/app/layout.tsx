@@ -57,13 +57,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#242223",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#242223" },
+    { media: "(prefers-color-scheme: dark)", color: "#242223" },
+  ],
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={gotham.variable} suppressHydrationWarning>
       <body className="min-h-screen" suppressHydrationWarning>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[env(safe-area-inset-top,0px)] bg-text-dark"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -37,16 +37,17 @@ export function Header() {
   }, [menuOpen, lenis]);
 
   const solid = scrolled || menuOpen;
+  const barPadding = "pt-[calc(env(safe-area-inset-top)+1rem)] pb-4";
 
   return (
     <header
       className={`fixed z-50 text-white ${
         menuOpen
-          ? "inset-0 overflow-y-auto bg-text-dark py-4 md:inset-x-0 md:bottom-auto md:overflow-visible md:bg-text-dark/90 md:backdrop-blur-md"
+          ? `inset-0 overflow-y-auto bg-text-dark md:inset-x-0 md:bottom-auto md:overflow-visible md:bg-text-dark/90 md:backdrop-blur-md ${barPadding}`
           : `inset-x-0 top-0 transition-[background-color,padding,backdrop-filter] duration-500 ${
               solid
-                ? "bg-text-dark/90 py-4 backdrop-blur-md"
-                : "bg-transparent py-6 md:pt-[clamp(1.5rem,3.6vw,4.3rem)]"
+                ? `bg-text-dark/90 backdrop-blur-md ${barPadding}`
+                : "bg-transparent pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-6 md:pt-[calc(env(safe-area-inset-top)+clamp(1.5rem,3.6vw,4.3rem))]"
             }`
       }`}
     >
