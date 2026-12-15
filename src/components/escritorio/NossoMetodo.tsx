@@ -120,14 +120,9 @@ export function NossoMetodo() {
           <Lines lines={["Da sondagem", "à decisão."]} />
         </h2>
         <p data-reveal data-reveal-delay="0.1" className="type-lead max-w-[38rem]">
-          <Lines
-            lines={[
-              "Um processo estruturado para compreender o contexto, avaliar",
-              "alternativas e dimensionar custos, riscos e oportunidades,",
-              "permitindo ao cliente conhecer as implicações de cada",
-              "caminho antes de tomar sua decisão.",
-            ]}
-          />
+          Um processo estruturado para compreender o contexto, avaliar alternativas e
+          dimensionar custos, riscos e oportunidades, permitindo ao cliente conhecer as
+          implicações de cada caminho antes de tomar sua decisão.
         </p>
       </div>
 

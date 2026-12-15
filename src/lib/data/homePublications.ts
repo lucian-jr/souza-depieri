@@ -44,7 +44,6 @@ export const homePublications: HomePublication[] = [
     date: "2023",
     publisher: "Editora Fórum",
     language: "EN",
-    url: "https://digital.editoraforum.com.br/livro/direitos-e-democracia-5638/1",
     image: take("Perspectivas Globais"),
   },
   {

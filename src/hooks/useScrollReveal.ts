@@ -26,14 +26,14 @@ export function useScrollReveal(
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.utils.toArray<HTMLElement>(selector, root).forEach((el) => {
           gsap.from(el, {
-            y: 30,
+            y: 16,
             opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
-            delay: Number(el.dataset.revealDelay ?? 0),
+            duration: 0.45,
+            ease: "power2.out",
+            delay: Number(el.dataset.revealDelay ?? 0) * 0.5,
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
+              start: "top 96%",
               once: true,
             },
           });

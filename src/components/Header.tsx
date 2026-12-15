@@ -47,7 +47,7 @@ export function Header() {
           : `inset-x-0 top-0 transition-[background-color,padding,backdrop-filter] duration-500 ${
               solid
                 ? `bg-text-dark/90 backdrop-blur-md ${barPadding}`
-                : "bg-transparent pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-6 md:pt-[calc(env(safe-area-inset-top)+clamp(1.5rem,3.6vw,4.3rem))]"
+                : "bg-transparent pt-[calc(env(safe-area-inset-top)+1rem)] pb-6 md:pt-[calc(env(safe-area-inset-top)+clamp(0.75rem,1.8vw,2.25rem))]"
             }`
       }`}
     >
@@ -69,7 +69,7 @@ export function Header() {
         <nav aria-label="Principal" className="hidden md:block">
           <ul
             className={`flex gap-[clamp(1.5rem,3.5vw,4.2rem)] transition-[margin] duration-500 ${
-              solid ? "mt-3" : "mt-[1.1vw]"
+              solid ? "mt-3" : "mt-0"
             }`}
           >
             {navLinks.map((link) => {

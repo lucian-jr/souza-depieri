@@ -163,12 +163,13 @@ export function InteligenciaDecisoria() {
           </div>
         </div>
 
+        <div className="mx-auto mt-[clamp(2.5rem,6.8vw,8.2rem)] w-full max-w-[1302px]">
         <div
           ref={graphRef}
           data-state={diagramState}
           role="img"
           aria-label="Infográfico: Direito, Estratégia, Governança, Tecnologia, Reputação, Regulação e Relações Institucionais convergem em Inteligência Decisória"
-          className={`${styles.stage} mx-auto mt-[clamp(2.5rem,6.8vw,8.2rem)] w-full max-w-[1302px]`}
+          className={`${styles.stage} w-full`}
         >
           <div className={styles.background} style={place([540, 2, 1458, 402])}>
             <Image
@@ -185,7 +186,7 @@ export function InteligenciaDecisoria() {
               <div
                 key={src}
                 className={styles.ray}
-                style={{ animationDelay: `${0.55 + index * 0.085}s` }}
+                style={{ animationDelay: `${0.18 + index * 0.05}s` }}
               >
                 <Image
                   src={src}
@@ -199,7 +200,7 @@ export function InteligenciaDecisoria() {
           </div>
 
           {DIMENSIONS.map((dimension, index) => {
-            const delay = `${0.72 + index * 0.085}s`;
+            const delay = `${0.28 + index * 0.05}s`;
             return (
               <div key={dimension.id}>
                 <div
@@ -218,7 +219,7 @@ export function InteligenciaDecisoria() {
             );
           })}
 
-          <div className={styles.piece} style={{ ...place([1471.5, 162.3, 322, 93.4]), animationDelay: "1s" }}>
+          <div className={styles.piece} style={{ ...place([1471.5, 162.3, 322, 93.4]), animationDelay: "0.45s" }}>
             <Image
               src="/diagram/title.png"
               alt=""
@@ -231,7 +232,7 @@ export function InteligenciaDecisoria() {
 
         <div
           data-reveal
-          className="mx-auto mt-[clamp(2.75rem,6.2vw,7.5rem)] flex w-full max-w-[847px] flex-col items-center gap-7 border border-[#c1c1c0] px-6 py-10 text-center md:flex-row md:gap-0 md:p-0 md:text-left"
+          className="mt-[clamp(2.75rem,4vw,4.5rem)] flex w-full flex-col items-center gap-7 border border-[#c1c1c0] px-6 py-10 text-center md:flex-row md:gap-0 md:p-0 md:text-left"
         >
           <p className="text-[clamp(1.35rem,1.65vw,1.9rem)] leading-[1.12] font-bold uppercase md:w-[34.8%] md:px-6 md:py-[clamp(1.75rem,2.4vw,2.9rem)] md:text-center">
             <Lines lines={["Inteligência", "Decisória"]} lineClassName="block" />
@@ -249,6 +250,7 @@ export function InteligenciaDecisoria() {
               ]}
             />
           </p>
+        </div>
         </div>
       </div>
     </section>

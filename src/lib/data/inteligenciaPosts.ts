@@ -150,7 +150,6 @@ export const inteligenciaPosts: InteligenciaPost[] = [
     title: "Constitutional unamendability in Brazil and the world",
     publisher: "Editora Fórum",
     date: "2023",
-    url: "https://digital.editoraforum.com.br/livro/direitos-e-democracia-5638/1",
   }),
   post({
     id: "intel-011",

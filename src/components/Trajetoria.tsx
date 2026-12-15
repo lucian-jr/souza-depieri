@@ -119,10 +119,10 @@ export function Trajetoria({ items }: TrajetoriaProps) {
         className="pointer-events-none absolute bottom-0 left-[8vw] -z-10 w-[140vw] will-change-transform lg:bottom-[-16.1vw] lg:left-[-5.5vw] lg:w-[106.7vw]"
       >
         <Image
-          src="/refs/images/4---TRAJETORIA---Background-men-parallax.png"
+          src="/refs/images/trajetoria-matheus.png"
           alt=""
-          width={2048}
-          height={2048}
+          width={1024}
+          height={638}
           sizes="(min-width: 1024px) 107vw, 140vw"
           unoptimized
           className="h-auto w-full max-w-none"
@@ -295,21 +295,21 @@ function TrajectoryPanel({ item }: { item: TrajectoryItem }) {
   return (
     <div className="pt-[clamp(1rem,1.3vw,1.55rem)] pr-[clamp(1.25rem,2vw,2.4rem)] pb-[clamp(1.15rem,1.7vw,2rem)] pl-[clamp(3.25rem,5.7vw,6.9rem)]">
       {item.highlight ? (
-        <p className="max-w-[38em] text-[clamp(1.02rem,1.15vw,1.375rem)] leading-[1.35] font-bold">
+        <p className="max-w-[38em] text-[clamp(1.02rem,1.15vw,1.375rem)] leading-[1.2] font-bold">
           {item.highlight}
         </p>
       ) : null}
 
       {item.details?.length ? (
-        <BulletList items={item.details} className={item.highlight ? "mt-[0.95em]" : ""} />
+        <BulletList items={item.details} className={item.highlight ? "mt-[0.6em]" : ""} />
       ) : null}
 
       {item.groups?.map((group) => (
-        <div key={group.label} className={hasLead ? "mt-[1.2em]" : ""}>
-          <p className="text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.3] font-bold">
+        <div key={group.label} className={hasLead ? "mt-[0.75em]" : ""}>
+          <p className="text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.2] font-bold">
             {group.label}
           </p>
-          <BulletList items={group.items} className="mt-[0.55em]" />
+          <BulletList items={group.items} className="mt-[0.35em]" />
         </div>
       ))}
     </div>
@@ -319,7 +319,7 @@ function TrajectoryPanel({ item }: { item: TrajectoryItem }) {
 function BulletList({ items, className = "" }: { items: string[]; className?: string }) {
   return (
     <ul
-      className={`list-disc space-y-[0.45em] pl-[1.2em] text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.38] marker:text-current ${className}`}
+      className={`list-disc space-y-[0.2em] pl-[1.2em] text-[clamp(0.9375rem,1.04vw,1.25rem)] leading-[1.22] marker:text-current ${className}`}
     >
       {items.map((line) => (
         <li key={line} className="pl-[0.2em]">

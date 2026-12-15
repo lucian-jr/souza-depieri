@@ -122,3 +122,32 @@
     }
   }
 }
+
+/* Home hero on shorter screens (notebooks). The purple bars are painted into the
+   bottom of the 1920×1333 photo, 140px above its lower edge. object-cover scales
+   that gap with the image, so the CTA padding tracks the same scale and stays
+   above the bars. Below 940px of height the type also steps down so the block
+   still fits in the first screen. */
+#top .hero-copy {
+  padding-bottom: calc(max(7.292vw, 10.503svh) + 1.75rem);
+}
+
+@media (max-height: 940px) {
+  #top .hero-copy {
+    padding-top: clamp(5rem, 11vh, 7rem);
+  }
+
+  #hero-title {
+    font-size: clamp(2.15rem, 3.35vw, 3.35rem);
+    line-height: 1.05;
+  }
+
+  #top .hero-copy .type-lead {
+    margin-top: 1em;
+    font-size: clamp(0.9375rem, 1.02vw, 1.125rem);
+  }
+
+  #top .hero-copy .hero-cta {
+    margin-top: clamp(1rem, 2.2vh, 1.6rem);
+  }
+}

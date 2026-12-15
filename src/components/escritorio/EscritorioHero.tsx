@@ -18,9 +18,9 @@ export function EscritorioHero() {
       id="top"
       ref={sectionRef}
       aria-labelledby="escritorio-hero-title"
-      className="relative isolate flex min-h-[44rem] items-end overflow-hidden bg-text-dark text-white md:h-[57.24vw]"
+      className="relative isolate flex min-h-svh items-end overflow-hidden bg-text-dark text-white"
     >
-      <div ref={backgroundRef} className="absolute inset-x-0 -top-[8%] -bottom-[8%] -z-10">
+      <div ref={backgroundRef} className="absolute inset-x-0 top-[-24px] -bottom-[8%] -z-10">
         <Image
           src="/refs/images/escritorio/hero.png"
           alt=""
@@ -31,7 +31,7 @@ export function EscritorioHero() {
         />
       </div>
 
-      <div className="px-gutter w-full pt-40 pb-[clamp(3rem,4.6vw,5.5rem)]">
+      <div className="px-gutter w-full pt-[clamp(6rem,14vh,9rem)] pb-[clamp(2.5rem,5vh,4rem)]">
         <p data-reveal className="type-btn font-medium tracking-[0.16em] text-primary-light uppercase">
           O Escritório
         </p>
@@ -53,7 +53,7 @@ export function EscritorioHero() {
           O Souza Depieri Advogados parte de uma constatação: os desafios contemporâneos das
           organizações raramente cabem em uma só área do conhecimento. Nossa atuação combina
           excelência jurídica, pensamento sistêmico e visão estratégica para apoiar empresas
-          diante de decisões de alta complexidade.
+          diante de decisões de <span className="whitespace-nowrap">alta complexidade.</span>
         </p>
       </div>
     </section>

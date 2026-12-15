@@ -18,9 +18,9 @@ export function InteligenciaHero() {
       id="top"
       ref={sectionRef}
       aria-labelledby="inteligencia-hero-title"
-      className="relative isolate flex min-h-[44rem] items-end overflow-hidden bg-text-dark text-white md:h-[57.24vw]"
+      className="relative isolate flex min-h-svh items-end overflow-hidden bg-text-dark text-white"
     >
-      <div ref={backgroundRef} className="absolute inset-x-0 -top-[8%] -bottom-[8%] -z-10">
+      <div ref={backgroundRef} className="absolute inset-x-0 top-[-24px] -bottom-[8%] -z-10">
         <Image
           src="/refs/images/inteligencia/hero.png"
           alt=""
@@ -31,7 +31,7 @@ export function InteligenciaHero() {
         />
       </div>
 
-      <div className="px-gutter w-full pt-40 pb-[clamp(3rem,4.6vw,5.5rem)]">
+      <div className="px-gutter w-full pt-[clamp(6rem,14vh,9rem)] pb-[clamp(2.5rem,5vh,4rem)]">
         <p data-reveal className="type-btn font-medium tracking-[0.16em] text-primary-light uppercase">
           Inteligência
         </p>

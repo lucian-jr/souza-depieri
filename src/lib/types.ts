@@ -29,7 +29,8 @@ export interface HomePublication {
   date: string;
   publisher: string;
   language: "PT" | "EN";
-  url: string;
+  /** Omitted when the only known destination asks for a password or is not public. */
+  url?: string;
   /** Illustrative artwork from the section, served from `public/`. */
   image: string;
   /** Extra line from the spreadsheet, such as a co-author credit. */

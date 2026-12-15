@@ -17,7 +17,7 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[52rem] items-end overflow-hidden bg-text-dark text-white md:h-[69.5vw]"
+      className="relative isolate flex min-h-svh items-end overflow-hidden bg-text-dark text-white"
     >
       <Image
         src="/refs/images/1---HERO---Background.png"
@@ -28,9 +28,12 @@ export function Hero() {
         className="-z-10 object-cover object-bottom"
       />
 
-      <div className="px-gutter w-full pt-40 pb-[max(7rem,13.9vw)]">
-        <h1 id="hero-title" data-reveal className="type-display max-w-[9.8em]">
-          Advocacia para decisões de alta complexidade.
+      <div className="hero-copy px-gutter w-full pt-[clamp(6rem,14vh,9rem)]">
+        <h1 id="hero-title" data-reveal className="type-display max-w-[11em]">
+          <Lines
+            lineClassName="lg:block"
+            lines={["Advocacia para", "decisões de", "alta complexidade."]}
+          />
         </h1>
 
         <div className="type-lead mt-[1.4em]">
@@ -49,11 +52,17 @@ export function Hero() {
             />
           </p>
           <p data-reveal data-reveal-delay="0.2" className="mt-[1.3em] max-w-[32.5em]">
-            Direito para negócios que exigem mais do que respostas jurídicas.
+            <Lines
+              lineClassName="lg:block"
+              lines={[
+                "Direito para negócios que exigem mais do que",
+                "respostas jurídicas.",
+              ]}
+            />
           </p>
         </div>
 
-        <div data-reveal data-reveal-delay="0.28" className="mt-[clamp(1.75rem,2.9vw,3.4rem)]">
+        <div data-reveal data-reveal-delay="0.28" className="hero-cta mt-[clamp(1.75rem,2.9vw,3.4rem)]">
           <ButtonLink href={ctaLinks.hero} variant="light">
             Conheça nosso escritório
           </ButtonLink>

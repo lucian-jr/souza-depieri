@@ -129,20 +129,22 @@ function ArticleCard({ publication }: { publication: HomePublication }) {
           <span aria-hidden="true"> · </span>
           {publication.date}
         </p>
-        <a
-          href={publication.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Acessar “${publication.title}” (abre em uma nova aba)`}
-          className="type-btn mt-[clamp(0.9rem,1.35vw,1.65rem)] inline-flex items-center gap-1.5 font-bold text-primary-dark after:absolute after:inset-0 after:content-['']"
-        >
-          Acessar
-          <ArrowRight
-            className="size-[1em] transition-transform duration-300 group-hover:translate-x-1"
-            strokeWidth={2.2}
-            aria-hidden="true"
-          />
-        </a>
+        {publication.url ? (
+          <a
+            href={publication.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Acessar “${publication.title}” (abre em uma nova aba)`}
+            className="type-btn mt-[clamp(0.9rem,1.35vw,1.65rem)] inline-flex items-center gap-1.5 font-bold text-primary-dark after:absolute after:inset-0 after:content-['']"
+          >
+            Acessar
+            <ArrowRight
+              className="size-[1em] transition-transform duration-300 group-hover:translate-x-1"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+          </a>
+        ) : null}
       </div>
     </article>
   );
